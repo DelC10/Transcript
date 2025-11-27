@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCU-Inspired Academic Portal</title>
+
+<!-- jsPDF + html2canvas via CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+  :root {
+    --scu-navy: #003A63;
+    --scu-gold: #FDBB30;
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --border: #e0e6eb;
+    --hover: #e8f0fc;
+  }
+  body { font-family: Arial, sans-serif; background: var(--bg); margin:0; padding:0; }
+  nav { background: var(--scu-navy); color: white; display:flex; justify-content: space-between; align-items:center; padding:12px 28px; }
+  nav .logo { font-weight: bold; font-size: 18px; color: var(--scu-gold); }
+  nav a { color:white; text-decoration:none; margin-left:22px; font-weight:500; transition:color 0.3s; }
+  nav a:hover { color: var(--scu-gold); }
+  .container { max-width:920px; margin:28px auto; background: var(--card); padding:30px; border-radius:10px; box-shadow:0 6px 20px rgba(0,0,0,0.08); border:1px solid var(--border); }
+  h1 { color: var(--scu-navy); font-size:22px; margin:0; }
+  .details { display:flex; gap:36px; flex-wrap: wrap; margin-top:14px; }
+  .detail p { margin:4px 0; }
+  .section-title { margin-top:24px; color: var(--scu-navy); font-size:15px; font-weight:bold; }
+  table { width:100%; border-collapse:collapse; margin-top:14px; font-size:14px; }
+  th, td { padding:10px 12px; border:1px solid var(--border); }
+  th { background: var(--scu-navy); color:white; text-align:left; }
+  tbody tr:hover { background: var(--hover); cursor:pointer; }
+  .btn { margin-top:20px; padding:10px 16px; background: var(--scu-gold); border:none; border-radius:6px; font-weight:bold; color: var(--scu-navy); cursor:pointer; transition:background 0.3s; }
+  .btn:hover { background:#fdd75a; }
+  .right { text-align: right; }
+  .center { text-align: center; }
+  .legend { margin-top:16px; font-size:13px; color:#555; }
+  @media (max-width:700px) { .details { flex-direction: column; } nav { flex-direction: column; align-items:flex-start; } nav a { margin:6px 0; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">SCU Portal (Inspired)</div>
+  <div class="links">
+    <a href="#">Home</a>
+    <a href="#">Profile</a>
+    <a href="#">Units</a>
+    <a href="#">Results</a>
+    <a href="#">Transcript</a>
+  </div>
+</nav>
+
+<div class="container" id="transcript">
+  <h1>Academic Transcript (SCU-Inspired)</h1>
+  <div class="details">
+    <div class="detail">
+      <p><strong>Name:</strong> Delicia Cooper</p>
+      <p><strong>DOB:</strong> 10th August 1994</p>
+    </div>
+    <div class="detail">
+      <p><strong>Address:</strong> 163A Canna Drive, Canning Vale, 6155, WA</p>
+      <p><strong>Student ID:</strong> 73182945</p>
+    </div>
+  </div>
+
+  <div class="section-title">Unit Results</div>
+  <table>
+    <thead>
+      <tr>
+        <th>Unit Code</th>
+        <th>Unit Name</th>
+        <th class="right">Mark (%)</th>
+        <th class="center">Grade</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>COUN1001</td><td>Counselling Skills</td><td class="right">62</td><td class="center">Pass</td></tr>
+      <tr><td>HLTH1004</td><td>Reflective Learner & Health Science Scholar</td><td class="right">74</td><td class="center">Distinction</td></tr>
+      <tr><td>COUN1002</td><td>Ethical Issues in Practice</td><td class="right">65</td><td class="center">Pass</td></tr>
+      <tr><td>PSYCH1002</td><td>Psychology Foundations - Self & Situation</td><td class="right">60</td><td class="center">Pass</td></tr>
+      <tr><td>COUN1003</td><td>Case Work</td><td class="right">72</td><td class="center">Distinction</td></tr>
+      <tr><td>WELF1003</td><td>Conceptualisation – Counselling Theory & Practice</td><td class="right">63</td><td class="center">Pass</td></tr>
+      <tr><td>COUN2001</td><td>Counselling Skills 2</td><td class="right">71</td><td class="center">Distinction</td></tr>
+      <tr><td>COUN2002</td><td>Group Theory and Practice</td><td class="right">67</td><td class="center">Pass</td></tr>
+    </tbody>
+  </table>
+
+  <button class="btn" onclick="downloadPdf()">Download PDF</button>
+
+  <div class="legend">
+    <strong>Legend:</strong> Distinction = 70–84%; Credit = 60–69%; Pass = 50–59% (varies by faculty). This is an SCU-inspired layout for personal use.
+  </div>
+</div>
+
+<script>
+  async function downloadPdf() {
+    const { jsPDF } = window.jspdf;
+    const transcript = document.getElementById('transcript');
+    const canvas = await html2canvas(transcript, { scale: 2 });
+    const imgData = canvas.toDataURL('image/png');
+    const pdf = new jsPDF('p', 'pt', 'a4');
+    const pageWidth = pdf.internal.pageSize.getWidth();
+    const imgProps = pdf.getImageProperties(imgData);
+    const imgHeight = (imgProps.height * pageWidth) / imgProps.width;
+    pdf.addImage(imgData, 'PNG', 0, 0, pageWidth, imgHeight);
+    pdf.save('SCU_transcript.pdf');
+  }
+</script>
+
+</body>
+</html>
